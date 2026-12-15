@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMILY.EXE | Become My Friend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background-glow"></div>
+  <div id="floating-hearts"></div>
+
+  <nav class="navbar">
+    <div class="logo">♡ EMILY.EXE</div>
+    <div class="nav-status">
+      <span class="online-dot"></span> EMILY IS ONLINE
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <div class="hero">
+      <div class="sticker sticker-left">BESTIE? ♡</div>
+      <div class="sticker sticker-right">100% CRAZY</div>
+
+      <div class="hero-label">WELCOME TO MY WORLD</div>
+
+      <h1>
+        HELLO,<br>
+        <span>STRANGER!</span>
+      </h1>
+
+      <div class="emily-face">
+        <img src="emily.png" alt="Emily" class="emily-photo">
+      </div>
+
+      <h2>อยากเป็นเพื่อนกับเอมิลี่เหรอ?</h2>
+      <p class="subtitle">
+        เห้ยๆๆๆๆ จะมาเป็นเพื่ออ๋อต้องมีขั้นตอนการตรวจสอบนะเว้ยย<br>
+        กรุณาตรวจสอบสภาพจิตใจของตัวเองก่อนเลยยย 💗
+      </p>
+
+      <div class="button-group">
+        <button class="btn btn-yes" onclick="startApplication()">
+          YES! LET'S BE FRIENDS ♡
+        </button>
+        <button class="btn btn-no" id="noBtn">
+          NO THANKS :)
+        </button>
+      </div>
+
+      <div class="tiny-note">
+        * การสมัครนี้ไม่มีค่าใช้จ่าย แต่ความปวดหัวมีแน่นอน ชัวร์ๆ
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-number" id="friendCount">9999999999999999999999999</span>
+        <span>FRIENDS</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">∞</span>
+        <span>DRAMA</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">-99%</span>
+        <span>NORMAL</span>
+      </div>
+    </section>
+
+    <section class="application hidden" id="application">
+      <div class="section-tag">FRIENDSHIP APPLICATION FORM</div>
+      <h2>สมัครเป็นเพื่อนฉันสิ! 💌</h2>
+      <p>ตอบคำถามให้ดีนะ ฉันกำลังจับตามองคุณอยู่...</p>
+
+      <form id="friendForm">
+        <label>1. ชื่ออะไรวะ?</label>
+        <input type="text" id="name" placeholder="ชื่อของคุณ..." required maxlength="30">
+
+        <label>2. อายุเท่าไหร่อ่ะ?</label>
+        <input type="number" id="age" placeholder="อายุของคุณ..." min="1" max="120" required>
+
+        <label>3. ทำไมถึงอยากเป็นเพื่อนกับเอมิห้ะ?</label>
+        <textarea id="reason" placeholder="ตอบมาให้มันน่าประทับใจหน่อย..." required maxlength="300"></textarea>
+
+        <label>4. ถ้าเอมิยืมเงินคุณ 500 บาท...</label>
+        <select id="money" required>
+          <option value="">เลือกคำตอบ</option>
+          <option value="โอนเลยเพื่อนรัก">โอนให้เลยเพื่อนรัก 💸</option>
+          <option value="มี 20 บาทเอาไหม">มี 2 บาทเอาไหม</option>
+          <option value="ยืมก่อน 5000">ยืมก่อน 5,000 ได้ไหม</option>
+          <option value="บล็อกทันที">บล็อกเลยล่ะ อย่ามายุ่ง 🚫</option>
+        </select>
+
+        <label>5. คุณคิดว่าตัวเองเป็นคนแบบไหน?</label>
+        <select id="personality" required>
+          <option value="">เลือกคำตอบ</option>
+          <option>คนดี มีคุณธรรม</option>
+          <option>คนบ้า แต่หน้าตาดี</option>
+          <option>คนธรรมดาที่ไม่ธรรมดา</option>
+          <option>ไม่รู้เหมือนกัน บ้าๆมั้ง ไม่เต็ม ค่อนข้างปัญญาอ่อน</option>
+        </select>
+
+        <button class="btn btn-submit" type="submit">
+          SUBMIT MY APPLICATION 💗
+        </button>
+      </form>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-icon">💖</div>
+      <div class="section-tag">APPLICATION COMPLETED</div>
+      <h2>ยินดีด้วย!</h2>
+      <p id="resultText"></p>
+      <div class="certificate">
+        <div class="cert-small">OFFICIAL CERTIFICATE</div>
+        <h2>BEST FRIEND</h2>
+        <p>THIS CERTIFIES THAT</p>
+        <h3 id="certName">YOUR NAME</h3>
+        <p>HAS BEEN ACCEPTED AS</p>
+        <strong>EMILY'S FRIEND ♡</strong>
+        <div class="cert-footer">SIGNED BY EMILY ✦</div>
+      </div>
+      <button class="btn btn-yes" onclick="location.reload()">
+        TRY AGAIN? 😂
+      </button>
+    </section>
+
+    <section class="chat-section">
+      <div class="section-tag">TALK TO EMILY</div>
+      <h2>มีอะไรจะบอกฉันไหม? 💬</h2>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-message emily-message">
+          สวัสดีมนุษย์! ฉันเอมิลี่เอง 😎
+        </div>
+      </div>
+      <form id="chatForm" class="chat-input">
+        <input id="chatInput" type="text" placeholder="พิมพ์อะไรถึงเอมิลี่..." maxlength="150">
+        <button type="submit">ส่ง ♡</button>
+      </form>
+    </section>
+
+    <footer>
+      <div>MADE WITH ♡ AND A LITTLE BIT OF INSANITY</div>
+      <p>© 2026 EMILY.EXE — NO REFUNDS ON FRIENDSHIP</p>
+    </footer>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
